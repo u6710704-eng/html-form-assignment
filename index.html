@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Form</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      margin: 0;
+      padding: 20px;
+      background: #fff;
+    }
+    form {
+      max-width: 720px;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+    }
+    legend {
+      font-size: 13px;
+      padding: 0 2px;
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .row > label.field-label {
+      width: 140px;
+      flex-shrink: 0;
+    }
+    .row input[type="text"],
+    .row input[type="number"],
+    .row input[type="email"] {
+      width: 170px;
+    }
+    .row textarea {
+      width: 100%;
+      max-width: 550px;
+      height: 90px;
+    }
+    .options label {
+      margin-right: 4px;
+    }
+    .submit-row {
+      text-align: right;
+      margin-top: 15px;
+    }
+    .submit-row button {
+      background: #0000ff;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      padding: 6px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <form action="https://teach-backend-fawn.vercel.app/api/product"
+        method="POST"
+        enctype="multipart/form-data">
+
+    <fieldset>
+      <legend>General Info</legend>
+
+      <div class="row">
+        <label class="field-label" for="itemName">Item Name</label>
+        <input type="text" id="itemName" name="itemName">
+      </div>
+
+      <div class="row">
+        <label class="field-label" for="itemDescription">Description</label>
+        <textarea id="itemDescription" name="itemDescription"></textarea>
+      </div>
+
+      <div class="row">
+        <label class="field-label" for="category">Category</label>
+        <select id="category" name="category">
+          <option value="notSpecified">notSpecified</option>
+          <option value="consumption">consumption</option>
+          <option value="household">household</option>
+          <option value="electronic">electronic</option>
+          <option value="gadget">gadget</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Misc.</legend>
+
+      <div class="row">
+        <label class="field-label" for="inventoryAmount">Inventory Amount</label>
+        <input type="number" id="inventoryAmount" name="inventoryAmount">
+      </div>
+
+      <div class="row">
+        <label class="field-label" for="listPrice">List price</label>
+        <input type="number" id="listPrice" name="listPrice">
+      </div>
+
+      <div class="row">
+        <span class="field-label">Available Stores</span>
+        <span class="options">
+          <input type="checkbox" id="bangkok" name="availableStore[]" value="Bangkok">
+          <label for="bangkok">Bangkok</label>
+          <input type="checkbox" id="pattaya" name="availableStore[]" value="Pattaya">
+          <label for="pattaya">Pattaya</label>
+          <input type="checkbox" id="phuket" name="availableStore[]" value="Phuket">
+          <label for="phuket">Phuket</label>
+        </span>
+      </div>
+
+      <div class="row">
+        <span class="field-label">Available Stores</span>
+        <span class="options">
+          <input type="radio" id="active" name="status" value="Active">
+          <label for="active">Active</label>
+          <input type="radio" id="inactive" name="status" value="Inactive">
+          <label for="inactive">Inactive</label>
+        </span>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Staff</legend>
+      <div class="row">
+        <label class="field-label" for="staffEmail">Staff Email</label>
+        <input type="email" id="staffEmail" name="staffEmail">
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <button type="submit">Submit Form</button>
+    </div>
+  </form>
+</body>
+</html>
